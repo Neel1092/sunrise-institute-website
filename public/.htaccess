@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Handle API requests (forward to Node server if proxying)
+  # RewriteRule ^api/(.*)$ http://localhost:3000/api/$1 [P,L]
+
+  # If requested file or directory exists, serve directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise redirect all requests to index.html for React SPA router
+  RewriteRule ^ index.html [L]
+</IfModule>
